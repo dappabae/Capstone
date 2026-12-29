@@ -31,8 +31,8 @@ class AdminDashboardScreen extends ConsumerWidget {
               Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(user?.name ?? 'Admin HukumIn', maxLines: 1, overflow: TextOverflow.ellipsis,
                     style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: C.ink)),
-                Text('Administrator sistem', maxLines: 1, overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontSize: 12, color: C.gray)),
+                const Text('Administrator sistem', maxLines: 1, overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 12, color: C.gray)),
               ])),
               CircleBtn(icon: Icons.logout_rounded, onTap: () async {
                 await ref.read(authProvider.notifier).logout();

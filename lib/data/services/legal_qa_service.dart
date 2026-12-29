@@ -238,17 +238,23 @@ class LegalQaService {
       if (RegExp('(?<![\\p{L}\\p{N}_])${RegExp.escape(k)}(?![\\p{L}\\p{N}_])',
                   unicode: true)
               .hasMatch(t) &&
-          t.split(RegExp(r'\s+')).length <= 4) return 'sapaan';
+          t.split(RegExp(r'\s+')).length <= 4) {
+        return 'sapaan';
+      }
     }
     if ([
       'mau konsultasi',
       'ingin konsultasi',
       'bisa konsultasi',
       'saya ingin bertanya'
-    ].any(t.contains)) return 'konsultasi';
+    ].any(t.contains)) {
+      return 'konsultasi';
+    }
     if (['advokat', 'pengacara', 'bantuan hukum', 'lbh', 'cari pengacara']
             .any(t.contains) &&
-        t.split(RegExp(r'\s+')).length <= 8) return 'rekomendasi_advokat';
+        t.split(RegExp(r'\s+')).length <= 8) {
+      return 'rekomendasi_advokat';
+    }
     return 'laporan';
   }
 
@@ -274,21 +280,31 @@ class LegalQaService {
     if (t.contains('cema') ||
         t.contains('fitnah') ||
         t.contains('hoax') ||
-        t.contains('nama baik')) return 'Pencemaran Nama Baik';
+        t.contains('nama baik')) {
+      return 'Pencemaran Nama Baik';
+    }
     if (t.contains('tipu') ||
         t.contains('scam') ||
         t.contains('investasi bodong') ||
-        t.contains('transfer palsu')) return 'Penipuan';
+        t.contains('transfer palsu')) {
+      return 'Penipuan';
+    }
     if (t.contains('gelap') ||
         t.contains('titipan') ||
-        t.contains('tidak dikembalikan')) return 'Penggelapan';
+        t.contains('tidak dikembalikan')) {
+      return 'Penggelapan';
+    }
     if (t.contains('curi') ||
         t.contains('maling') ||
-        t.contains('ambil barang')) return 'Pencurian';
+        t.contains('ambil barang')) {
+      return 'Pencurian';
+    }
     if (t.contains('aniaya') ||
         t.contains('pukul') ||
         t.contains('kekerasan') ||
-        t.contains('luka')) return 'Penganiayaan';
+        t.contains('luka')) {
+      return 'Penganiayaan';
+    }
     return null;
   }
 
@@ -315,7 +331,7 @@ class LegalQaService {
   }
 
   String _trimAnswer(String a, int max) {
-    var t = a.replaceAll(RegExp(r'\s+'), ' ').trim();
+    final t = a.replaceAll(RegExp(r'\s+'), ' ').trim();
     if (t.length <= max) return t;
     return '${t.substring(0, max).trimRight()}…';
   }

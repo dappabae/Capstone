@@ -60,8 +60,8 @@ class AuthRepository {
   Future<void> deleteUser(String id) async => _api.delete('/api/auth/users/$id');
 
   /// Pengguna: update nama profil sendiri.
-  Future<AppUser> updateProfile({required String name}) async {
-    final data = await _api.patch('/api/auth/me', body: {'name': name});
+  Future<AppUser> updateProfile({required String name, String? email}) async {
+    final data = await _api.patch('/api/auth/me', body: {'name': name, if (email != null) 'email': email});
     return AppUser.fromJson(Map<String, dynamic>.from(data as Map));
   }
 }

@@ -88,13 +88,21 @@ class _ConsultationHistoryScreenState extends ConsumerState<ConsultationHistoryS
                     data: (bookings) {
                       final items = bookings.where(_match).toList();
                       if (items.isEmpty) {
-                        return Center(child: Padding(padding: const EdgeInsets.all(28), child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                          const Icon(Icons.event_note_outlined, size: 52, color: C.line),
-                          const SizedBox(height: 14),
-                          const Text('Belum ada riwayat konsultasi', textAlign: TextAlign.center, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: C.ink)),
-                          const SizedBox(height: 8),
-                          const Text('Booking konsultasi dengan pengacara akan muncul di sini.', textAlign: TextAlign.center, style: TextStyle(fontSize: 14, color: C.gray, height: 1.45)),
-                        ])));
+                        return const Center(
+                          child: Padding(
+                            padding: EdgeInsets.all(28),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: <Widget>[
+                                Icon(Icons.event_note_outlined, size: 52, color: C.line),
+                                SizedBox(height: 14),
+                                Text('Belum ada riwayat konsultasi', textAlign: TextAlign.center, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: C.ink)),
+                                SizedBox(height: 8),
+                                Text('Booking konsultasi dengan pengacara akan muncul di sini.', textAlign: TextAlign.center, style: TextStyle(fontSize: 14, color: C.gray, height: 1.45)),
+                              ],
+                            ),
+                          ),
+                        );
                       }
                       return RefreshIndicator(
                         color: C.ink,

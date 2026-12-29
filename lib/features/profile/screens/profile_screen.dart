@@ -16,6 +16,7 @@ class ProfileScreen extends ConsumerStatefulWidget {
 
 class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   final _nameCtrl = TextEditingController();
+  final _emailCtrl = TextEditingController();
   bool _saving = false;
 
   @override
@@ -23,11 +24,13 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     super.initState();
     final user = ref.read(authProvider);
     _nameCtrl.text = user?.name ?? '';
+    _emailCtrl.text = user?.email ?? '';
   }
 
   @override
   void dispose() {
     _nameCtrl.dispose();
+    _emailCtrl.dispose();
     super.dispose();
   }
 
@@ -52,6 +55,32 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     }
   }
 
+  Future<void> _saveEmail() async {
+    final email = _emailCtrl.text.trim();
+    if (email.isEmpty) {
+      _showSnack('Email wajib diisi', error: true);
+      return;
+    }
+    if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(email)) {
+      _showSnack('Format email tidak valid', error: true);
+      return;
+    }
+    FocusScope.of(context).unfocus();
+    setState(() => _saving = true);
+    try {
+      final user = ref.read(authProvider);
+      await ref.read(authProvider.notifier).updateProfile(name: user?.name ?? '', email: email);
+      _emailCtrl.text = ref.read(authProvider)?.email ?? email;
+      _showSnack('Email berhasil diperbarui', error: false);
+    } on ApiException catch (e) {
+      _showSnack(e.message, error: true);
+    } catch (e) {
+      _showSnack('Gagal menyimpan email: $e', error: true);
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
   void _showSnack(String message, {required bool error}) {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
@@ -69,8 +98,14 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     ref.listen<AppUser?>(authProvider, (prev, next) {
       if (next == null) {
         _nameCtrl.clear();
-      } else if (!_saving && _nameCtrl.text.trim() != next.name) {
-        _nameCtrl.text = next.name;
+        _emailCtrl.clear();
+      } else {
+        if (!_saving && _nameCtrl.text.trim() != next.name) {
+          _nameCtrl.text = next.name;
+        }
+        if (!_saving && _emailCtrl.text.trim() != next.email) {
+          _emailCtrl.text = next.email;
+        }
       }
     });
 
@@ -108,7 +143,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 const SizedBox(height: 18),
                 _RoleBadge(role: user.role),
                 const SizedBox(height: 18),
-                _FieldLabel('Nama lengkap'),
+                const _FieldLabel('Nama lengkap'),
                 const SizedBox(height: 8),
                 TextFormField(
                   controller: _nameCtrl,
@@ -119,21 +154,32 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   decoration: _inputDecoration('Nama Anda'),
                 ),
                 const SizedBox(height: 14),
-                _FieldLabel('Email'),
+                const _FieldLabel('Email'),
                 const SizedBox(height: 8),
                 TextFormField(
-                  key: ValueKey(user.email),
-                  initialValue: user.email,
-                  enabled: false,
-                  style: const TextStyle(fontSize: 14.5, color: C.gray),
-                  decoration: _inputDecoration('nama@email.com', readOnlyFill: true),
+                  controller: _emailCtrl,
+                  enabled: !_saving,
+                  textInputAction: TextInputAction.done,
+                  onFieldSubmitted: (_) => _saving ? null : _saveEmail(),
+                  style: const TextStyle(fontSize: 14.5, color: C.ink),
+                  decoration: _inputDecoration('nama@email.com'),
+                ),
+                const SizedBox(height: 8),
+                SizedBox(
+                  width: double.infinity,
+                  height: 44,
+                  child: BlackButton(
+                    label: 'Simpan Email',
+                    loading: _saving,
+                    onTap: _saveEmail,
+                  ),
                 ),
                 const SizedBox(height: 16),
                 SizedBox(
                   width: double.infinity,
                   height: 54,
                   child: BlackButton(
-                    label: 'Simpan Perubahan',
+                    label: 'Simpan Nama',
                     loading: _saving,
                     onTap: _saveName,
                   ),

@@ -91,19 +91,19 @@ class SettingsScreen extends ConsumerWidget {
                   child: Column(children: [
                     SwitchListTile.adaptive(
                         contentPadding: EdgeInsets.zero,
-                        activeColor: C.ink,
+                        activeThumbColor: C.ink,
                         value: settings.notifyChat,
                         onChanged: (v) => notifier.setNotifyChat(v),
                         title: const Text('Balasan chat')),
                     SwitchListTile.adaptive(
                         contentPadding: EdgeInsets.zero,
-                        activeColor: C.ink,
+                        activeThumbColor: C.ink,
                         value: settings.notifyBooking,
                         onChanged: (v) => notifier.setNotifyBooking(v),
                         title: const Text('Pengingat booking')),
                     SwitchListTile.adaptive(
                         contentPadding: EdgeInsets.zero,
-                        activeColor: C.ink,
+                        activeThumbColor: C.ink,
                         value: settings.notifyCase,
                         onChanged: (v) => notifier.setNotifyCase(v),
                         title: const Text('Update kasus')),
@@ -118,9 +118,9 @@ class SettingsScreen extends ConsumerWidget {
                   onTap: () => _clearChats(context, ref),
                 ),
               ),
-              _Card(
+              const _Card(
                 title: 'Tentang & Disclaimer',
-                child: const Text(
+                child: Text(
                     'HukumIn adalah aplikasi konsultasi hukum berbasis AI. AI memberikan informasi umum, bukan nasihat hukum. Keputusan hukum harus dikonsultasikan dengan pengacara berlisensi.',
                     style:
                         TextStyle(fontSize: 13.5, color: C.gray, height: 1.45)),

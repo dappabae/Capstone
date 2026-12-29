@@ -39,8 +39,8 @@ class LawyerDashboardScreen extends ConsumerWidget {
               Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(user?.name ?? 'Pengacara', maxLines: 1, overflow: TextOverflow.ellipsis,
                     style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: C.ink)),
-                Text('Pengacara terverifikasi · Siapa saja boleh berkonsultasi', maxLines: 1, overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontSize: 12, color: C.gray)),
+                const Text('Pengacara terverifikasi · Siapa saja boleh berkonsultasi', maxLines: 1, overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 12, color: C.gray)),
               ])),
               CircleBtn(icon: Icons.logout_rounded, onTap: () async {
                 await ref.read(authProvider.notifier).logout();
@@ -164,7 +164,7 @@ class _BookingRow extends StatelessWidget {
         border: Border.all(color: C.line),
         boxShadow: const [BoxShadow(color: Color(0x120A0A0F), blurRadius: 12, offset: Offset(0, 4))]),
     child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Avatar(name: 'Klien', url: '', size: 44),
+      const Avatar(name: 'Klien', url: '', size: 44),
       const SizedBox(width: 12),
       Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(booking.lawyerName.isNotEmpty ? booking.lawyerName : 'Klien',

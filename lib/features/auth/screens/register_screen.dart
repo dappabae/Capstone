@@ -106,7 +106,7 @@ class _RoleField extends StatelessWidget {
           const Text('Peran akun', style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: C.ink)),
           const SizedBox(height: 8),
           DropdownButtonFormField<String>(
-            value: value,
+            initialValue: value,
             items: const [
               DropdownMenuItem(value: 'client', child: Text('Klien (pengguna)')),
               DropdownMenuItem(value: 'lawyer', child: Text('Pengacara')),

@@ -52,13 +52,17 @@ class _AdminUserManagementScreenState extends ConsumerState<AdminUserManagementS
       await ref.read(authRepositoryProvider).updateUser(id, role: newRole);
       ref.invalidate(adminUsersProvider);
       await _load();
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Role berhasil diperbarui'), backgroundColor: C.green),
-      );
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Role berhasil diperbarui'), backgroundColor: C.green),
+        );
+      }
     } catch (e) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Gagal: $e'), backgroundColor: C.red),
-      );
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Gagal: $e'), backgroundColor: C.red),
+        );
+      }
     }
   }
 
@@ -79,13 +83,17 @@ class _AdminUserManagementScreenState extends ConsumerState<AdminUserManagementS
       await ref.read(authRepositoryProvider).deleteUser(id);
       ref.invalidate(adminUsersProvider);
       await _load();
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Pengguna berhasil dihapus'), backgroundColor: C.green),
-      );
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Pengguna berhasil dihapus'), backgroundColor: C.green),
+        );
+      }
     } catch (e) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Gagal: $e'), backgroundColor: C.red),
-      );
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Gagal: $e'), backgroundColor: C.red),
+        );
+      }
     }
   }
 

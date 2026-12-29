@@ -41,13 +41,17 @@ class _AdminLawyerVerificationScreenState extends ConsumerState<AdminLawyerVerif
       await ref.read(lawyersApiProvider).verifyLawyer(id, verified: !current);
       ref.invalidate(lawyersProvider);
       await _load();
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Verifikasi berhasil diperbarui'), backgroundColor: C.green),
-      );
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Verifikasi berhasil diperbarui'), backgroundColor: C.green),
+        );
+      }
     } catch (e) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Gagal: $e'), backgroundColor: C.red),
-      );
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Gagal: $e'), backgroundColor: C.red),
+        );
+      }
     }
   }
 
@@ -106,7 +110,7 @@ class _AdminLawyerVerificationScreenState extends ConsumerState<AdminLawyerVerif
                             trailing: Switch(
                               value: verified,
                               onChanged: (v) => _toggleVerify(l['id'], verified),
-                              activeColor: C.green,
+                              activeThumbColor: C.green,
                             ),
                           ),
                         );

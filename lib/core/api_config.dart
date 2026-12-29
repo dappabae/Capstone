@@ -8,16 +8,16 @@ class ApiConfig {
   static String get baseUrl {
     if (_envBase.isNotEmpty) return _envBase;
     final scheme = _envScheme.isNotEmpty ? _envScheme : 'http';
-    if (kIsWeb) return '${scheme}://localhost:3000';
+    if (kIsWeb) return '$scheme://localhost:3000';
     switch (defaultTargetPlatform) {
       case TargetPlatform.android:
-        return '${scheme}://$_envHost:3000';
+        return '$scheme://$_envHost:3000';
       case TargetPlatform.iOS:
       case TargetPlatform.macOS:
       case TargetPlatform.windows:
       case TargetPlatform.linux:
       case TargetPlatform.fuchsia:
-        return '${scheme}://localhost:3000';
+        return '$scheme://localhost:3000';
     }
   }
 
